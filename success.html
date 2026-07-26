@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Application Submitted Successfully</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" href="assets/favicon.ico">
+
+</head>
+
+<body>
+
+<!-- ========================================= -->
+<!-- HEADER -->
+<!-- ========================================= -->
+
+<header class="header">
+
+    <div class="logo-area">
+
+        <img
+            src="assets/logo.png"
+            alt="College Logo"
+            class="logo">
+
+        <div>
+
+            <h1>Student Admission Portal</h1>
+
+            <p>Application Submission Confirmation</p>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ========================================= -->
+<!-- MAIN CONTENT -->
+<!-- ========================================= -->
+
+<main class="container">
+
+<div class="card success-card">
+
+<div class="success-icon">
+
+✅
+
+</div>
+
+<h2>
+
+Application Submitted Successfully
+
+</h2>
+
+<p class="subtitle">
+
+Thank you for submitting your admission application.
+
+</p>
+
+<hr>
+
+<!-- ========================================= -->
+<!-- APPLICATION DETAILS -->
+<!-- ========================================= -->
+
+<div class="details-box">
+
+<h3>
+
+Application Details
+
+</h3>
+
+<div class="details-grid">
+
+<p>
+
+<strong>Application ID :</strong>
+
+<span id="applicationId">
+
+Loading...
+
+</span>
+
+</p>
+
+<p>
+
+<strong>Student Name :</strong>
+
+<span id="studentName">
+
+Loading...
+
+</span>
+
+</p>
+
+<p>
+
+<strong>Username :</strong>
+
+<span id="username">
+
+Loading...
+
+</span>
+
+</p>
+
+<p>
+
+<strong>Email ID :</strong>
+
+<span id="email">
+
+Loading...
+
+</span>
+
+</p>
+
+<p>
+
+<strong>Mobile Number :</strong>
+
+<span id="mobile">
+
+Loading...
+
+</span>
+
+</p>
+
+<p>
+
+<strong>Course :</strong>
+
+<span id="course">
+
+Loading...
+
+</span>
+
+</p>
+
+<p>
+
+<strong>Department :</strong>
+
+<span id="department">
+
+Loading...
+
+</span>
+
+</p>
+
+<p>
+
+<strong>Academic Session :</strong>
+
+<span id="session">
+
+Loading...
+
+</span>
+
+</p>
+
+<p>
+
+<strong>Submission Date :</strong>
+
+<span id="submissionDate">
+
+Loading...
+
+</span>
+
+</p>
+
+<p>
+
+<strong>Email Verification :</strong>
+
+<span id="emailStatus">
+
+Verified
+
+</span>
+
+</p>
+
+<p>
+
+<strong>Mobile Verification :</strong>
+
+<span id="mobileStatus">
+
+Verified
+
+</span>
+
+</p>
+
+</div>
+
+</div>
+
+<hr>
+
+<!-- ========================================= -->
+<!-- IMPORTANT NOTE -->
+<!-- ========================================= -->
+
+<div class="application-note">
+
+<h3>
+
+Important Instructions
+
+</h3>
+
+<ul>
+
+<li>
+
+Please keep your Application ID for future reference.
+
+</li>
+
+<li>
+
+You may be asked to produce original documents during admission.
+
+</li>
+
+<li>
+
+Check your registered email regularly for admission updates.
+
+</li>
+
+<li>
+
+Download or print your application before leaving this page.
+
+</li>
+
+<li>
+
+You can contact the admission office if you need assistance.
+
+</li>
+
+</ul>
+
+</div>
+
+<!-- ========================================= -->
+<!-- ACTION BUTTONS -->
+<!-- ========================================= -->
+
+<div class="button-group">
+
+<button
+type="button"
+class="primary-btn"
+onclick="window.print()">
+
+🖨 Print Application
+
+</button>
+
+<button
+type="button"
+class="success-btn"
+id="downloadBtn">
+
+📄 Download PDF
+
+</button>
+
+<button
+type="button"
+class="secondary-btn"
+onclick="window.location.href='application.html'">
+
+👁 View Application
+
+</button>
+
+<button
+type="button"
+class="danger-btn"
+id="logoutBtn">
+
+🚪 Logout
+
+</button>
+
+</div>
+
+</div>
+
+</main>
+
+<!-- ========================================= -->
+<!-- FOOTER -->
+<!-- ========================================= -->
+
+<footer class="footer">
+
+<div class="footer-content">
+
+<p>
+
+© 2026 Student Admission Portal
+
+</p>
+
+<p>
+
+Online Admission Management System
+
+</p>
+
+<p>
+
+Developed using HTML5, CSS3 & JavaScript
+
+</p>
+
+</div>
+
+</footer>
+
+<!-- ========================================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================================= -->
+
+<script src="script.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* ===============================
+       Load Application Data
+    =============================== */
+
+    const applicationData =
+        JSON.parse(localStorage.getItem("applicationData")) || {};
+
+    document.getElementById("applicationId").textContent =
+        applicationData.applicationId || "Not Available";
+
+    document.getElementById("studentName").textContent =
+        applicationData.studentName || "Not Available";
+
+    document.getElementById("username").textContent =
+        applicationData.username || "Not Available";
+
+    document.getElementById("email").textContent =
+        applicationData.email || "Not Available";
+
+    document.getElementById("mobile").textContent =
+        applicationData.mobile || "Not Available";
+
+    document.getElementById("course").textContent =
+        applicationData.course || "Not Available";
+
+    document.getElementById("department").textContent =
+        applicationData.department || "Not Available";
+
+    document.getElementById("session").textContent =
+        applicationData.session || "Not Available";
+
+    document.getElementById("submissionDate").textContent =
+        applicationData.submissionDate || "Not Available";
+
+    document.getElementById("emailStatus").textContent =
+        applicationData.emailVerified ? "Verified" : "Not Verified";
+
+    document.getElementById("mobileStatus").textContent =
+        applicationData.mobileVerified ? "Verified" : "Not Verified";
+
+    /* ===============================
+       Download PDF (Browser Print)
+    =============================== */
+
+    document.getElementById("downloadBtn")
+        .addEventListener("click", function () {
+
+        window.print();
+
+    });
+
+    /* ===============================
+       Logout
+    =============================== */
+
+    document.getElementById("logoutBtn")
+        .addEventListener("click", function () {
+
+        localStorage.removeItem("isLoggedIn");
+
+        alert("You have been logged out successfully.");
+
+        window.location.href = "login.html";
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>
